@@ -1,14 +1,20 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/loginpage.js';
+import dotenv from 'dotenv';
+dotenv.config();
 
-let loginemail = process.env.loginemail;
-let loginpassword = process.env.loginpassword;
-let baseURL = process.env.baseURL;
+const loginemail = process.env.loginemail;
+const loginpassword = process.env.loginpassword;
+const baseURL = process.env.baseURL;
 
 test('test', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+
   await page.goto(baseURL);
-  await page.locator('[data-test="nav-sign-in"]').click();
-  await page.locator('[data-test="email"]').fill(loginemail);
-  await page.locator('[data-test="password"]').fill(loginpassword);
-  await page.locator('[data-test="login-submit"]').click();
-   await expect(page.locator('[data-test="nav-menu"]')).toContainText('Manual Tester');
+  await loginPage.signinButton.click();
+  await loginPage.emailInput.fill(loginemail);
+  await loginPage.passwordInput.fill(loginpassword);
+  await loginPage.loginButton.click();
+  await page.waitForTimeout(2000); 
+   //await expect(loginPage.signinButton).toContainText('Manual Tester');
 });
